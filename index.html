@@ -225,24 +225,33 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 details p{margin:0 0 22px;color:var(--muted)}
 
 /* contact */
-.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.info{display:grid;gap:14px;margin:0 0 24px;padding:0;list-style:none}
-.info li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.info .ico{width:46px;height:46px;border-radius:12px;margin:0}
-.info .ico svg{width:22px;height:22px}
-.info h3{font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin:2px 0 4px}
-.info p,.info a{margin:0;color:var(--ink);text-decoration:none;font-weight:500}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0;padding:0;list-style:none}
+.info li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 18px;transition:transform .25s,box-shadow .25s}
+.info li:hover{transform:translateY(-4px);box-shadow:0 22px 44px -30px rgba(35,31,30,.45)}
+.info .ico{width:52px;height:52px;border-radius:14px;margin:0 0 14px}
+.info .ico svg{width:24px;height:24px}
+.info h3{font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin:0 0 8px}
+.info p,.info address,.info a{margin:0;color:var(--ink);text-decoration:none;font-weight:500;font-style:normal;line-height:1.65;overflow-wrap:anywhere}
 .info a:hover{color:var(--gold-d)}
-.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--cream-2)}
-.map iframe{width:100%;height:100%;border:0;display:block}
-form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;box-shadow:0 24px 50px -36px rgba(35,31,30,.45)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--cream-2);min-height:420px}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+.contact .band{margin-top:40px}
+/* enquiry popup */
+dialog{border:0;padding:0;background:transparent;width:min(560px,100% - 28px);max-height:calc(100% - 28px);overflow:auto;border-radius:var(--r)}
+dialog::backdrop{background:rgba(25,22,21,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--cream);font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.x:hover{background:var(--gold-l)}
+form{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);padding:34px}
 form h3{font-size:24px}
 form > p{color:var(--muted);font-size:15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:block;font:600 13px/1.4 var(--sans);color:var(--ink);margin:14px 0 6px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,background .2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:110px;flex:1 1 auto;resize:vertical}
 form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 .note{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
 
@@ -282,7 +291,8 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
   .nav .btn{margin-top:16px;justify-content:center}
   .menu{display:block}
   .hero{padding:44px 0 90px}
-  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap,.about .wrap,.cgrid{grid-template-columns:1fr}
+  .map,.map iframe{min-height:320px}
   .hero-img{max-width:520px;margin:0 auto;width:100%}
   .hero-img figure{aspect-ratio:1.3}
   .badge{left:10px;bottom:14px}
@@ -297,6 +307,11 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 @media (max-width:560px){
   body{font-size:16px}
   .cards,.grid-a,.ticks,.row{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr;gap:12px}
+  .info li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start;text-align:left;padding:18px}
+  .info .ico{grid-row:span 2;width:48px;height:48px;margin:0}
+  .info h3{margin:2px 0 4px}
+  form{padding:26px 20px}
   .brand small{display:none}
   .brand b{font-size:18px}
   .band{padding:32px 26px}
@@ -362,7 +377,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <p class="tamil" lang="ta">தர்மபுரியில் குளிரூட்டப்பட்ட திருமண மண்டபம்</p>
         <div class="cta">
           <a class="btn btn-dark" href="tel:+919443084097"><svg><use href="#i-phone"/></svg>Call 94430 84097</a>
-          <a class="btn btn-line" href="#contact">Check Availability</a>
+          <a class="btn btn-line" href="#contact" data-enquire>Check Availability</a>
         </div>
       </div>
       <div class="hero-img">
@@ -506,29 +521,46 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <details><summary>Are guest rooms available?</summary><p>Yes. We have 10 guest rooms for the wedding party and out-of-town family, plus a dedicated bridal room.</p></details>
         <details><summary>Is there parking and power backup?</summary><p>Yes. JK Palace offers ample parking with valet service and full power backup.</p></details>
         <details><summary>Do you provide catering and decoration?</summary><p>Yes. Catering and decoration services are available. Call us to discuss menus and themes for your event.</p></details>
-        <details><summary>How do I book JK Palace?</summary><p>Call +91 94430 84097 or +91 94434 95525, email jkpalacedpi@gmail.com, or send the enquiry form below. We are open every day from 9 AM to 8 PM.</p></details>
+        <details><summary>How do I book JK Palace?</summary><p>Call +91 94430 84097 or +91 94434 95525, email jkpalacedpi@gmail.com, or use the Enquire Now button below. We are open every day from 9 AM to 8 PM.</p></details>
       </div>
     </div>
   </section>
 
   <section class="sec contact" id="contact">
     <div class="wrap">
-      <div class="rv">
+      <div class="sec-head rv">
         <p class="eyebrow">Get in Touch</p>
         <h2>Visit or call us</h2>
-        <ul class="info">
-          <li><div class="ico"><svg><use href="#i-pin"/></svg></div><div><h3>Location</h3><address style="font-style:normal"><a href="https://maps.app.goo.gl/gJFJREu6vXESXKsu8" target="_blank" rel="noopener">Green Garden Rd, A. Gollahalli, Annasagaram,<br>Dharmapuri, Tamil Nadu 636704</a></address></div></li>
-          <li><div class="ico"><svg><use href="#i-phone"/></svg></div><div><h3>Call</h3><p><a href="tel:+919443084097">+91 94430 84097</a><br><a href="tel:+919443495525">+91 94434 95525</a></p></div></li>
-          <li><div class="ico"><svg><use href="#i-mail"/></svg></div><div><h3>Email</h3><p><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></p></div></li>
-          <li><div class="ico"><svg><use href="#i-clock"/></svg></div><div><h3>Open</h3><p>Monday – Sunday, 9:00 AM – 8:00 PM</p></div></li>
+        <svg class="orn"><use href="#i-orn"/></svg>
+        <p>We're open every day. Call, WhatsApp or drop by to see the venue.</p>
+      </div>
+
+      <div class="cgrid">
+        <ul class="info rv">
+          <li><div class="ico"><svg><use href="#i-pin"/></svg></div><h3>Location</h3><address><a href="https://maps.app.goo.gl/gJFJREu6vXESXKsu8" target="_blank" rel="noopener">Green Garden Rd, A. Gollahalli,<br>Annasagaram, Dharmapuri,<br>Tamil Nadu 636704</a></address></li>
+          <li><div class="ico"><svg><use href="#i-phone"/></svg></div><h3>Call / WhatsApp</h3><p><a href="tel:+919443084097">+91 94430 84097</a><br><a href="tel:+919443495525">+91 94434 95525</a><br><a href="https://wa.me/919994090424" target="_blank" rel="noopener">WhatsApp: 99940 90424</a></p></li>
+          <li><div class="ico"><svg><use href="#i-mail"/></svg></div><h3>Email</h3><p><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></p></li>
+          <li><div class="ico"><svg><use href="#i-clock"/></svg></div><h3>Open</h3><p>Monday – Sunday<br>9:00 AM – 8:00 PM</p></li>
         </ul>
-        <div class="map">
+        <div class="map rv">
           <iframe title="JK Palace on Google Maps" src="https://maps.google.com/maps?q=12.1205011,78.1830676&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
 
-      <form id="enquiry" class="rv" novalidate>
-        <h3>Enquire Now</h3>
+      <div class="band rv">
+        <div>
+          <h3>Ready to book your date?</h3>
+          <p>Send us your event details and we'll reply with availability on WhatsApp.</p>
+        </div>
+        <button class="btn btn-dark" type="button" data-enquire><svg><use href="#i-wa"/></svg>Enquire Now</button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="enq-dlg" aria-labelledby="enq-title">
+      <form id="enquiry" novalidate>
+        <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+        <h3 id="enq-title">Enquire Now</h3>
         <p>Share your event details and we'll get back to you with availability.</p>
         <div class="row">
           <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -548,8 +580,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <button class="btn btn-gold" type="submit"><svg><use href="#i-wa"/></svg>Send Enquiry on WhatsApp</button>
         <p class="note">Prefer email? <a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></p>
       </form>
-    </div>
-  </section>
+  </dialog>
 </main>
 
 <footer class="ftr">
@@ -564,14 +595,14 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
     </div>
     <div>
       <h4>Contact</h4>
-      <ul><li><a href="tel:+919443084097">+91 94430 84097</a></li><li><a href="tel:+919443495525">+91 94434 95525</a></li><li><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></li><li>Green Garden Rd, Annasagaram, Dharmapuri 636704</li></ul>
+      <ul><li><a href="tel:+919443084097">+91 94430 84097</a></li><li><a href="tel:+919443495525">+91 94434 95525</a></li><li><a href="https://wa.me/919994090424" target="_blank" rel="noopener">WhatsApp: +91 99940 90424</a></li><li><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></li><li>Green Garden Rd, Annasagaram, Dharmapuri 636704</li></ul>
     </div>
     <div class="copy"><span>© <span id="yr">2026</span> JK Palace, Dharmapuri. All rights reserved.</span><span>Open daily · 9 AM – 8 PM</span></div>
   </div>
 </footer>
 
 <div class="fab">
-  <a class="wa" href="https://wa.me/919443084097?text=Hi%20JK%20Palace%2C%20I%27d%20like%20to%20check%20availability." aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a>
+  <a class="wa" href="https://wa.me/919994090424?text=Hi%20JK%20Palace%2C%20I%27d%20like%20to%20check%20availability." aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a>
   <a class="call" href="tel:+919443084097" aria-label="Call JK Palace"><svg><use href="#i-phone"/></svg></a>
 </div>
 
@@ -585,7 +616,15 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 
   // In-page links: smooth scroll without adding #section to the address bar
   var clean=location.pathname.replace(/index\.html$/,'')+location.search;
+  // Enquiry popup
+  var dlg=document.getElementById('enq-dlg');
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
   document.addEventListener('click',function(e){
+    if(e.target.closest('[data-enquire]')){
+      e.preventDefault();
+      if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+      return;
+    }
     var a=e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1),t=id==='top'?document.body:document.getElementById(id);
     if(!t)return;
@@ -617,7 +656,8 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
       (f.date.value?'%0ADate: '+encodeURIComponent(f.date.value):'')+
       (f.guests.value?'%0AGuests: '+encodeURIComponent(f.guests.value):'')+
       (f.message.value.trim()?'%0AMessage: '+encodeURIComponent(f.message.value.trim()):'');
-    window.open('https://wa.me/919443084097?text='+t,'_blank','noopener');
+    window.open('https://wa.me/919994090424?text='+t,'_blank','noopener');
+    dlg.close();
   });
 })();
 </script>
