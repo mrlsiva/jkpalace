@@ -44,7 +44,7 @@
       "description": "Air-conditioned kalyana mandapam and wedding venue in Dharmapuri with a 500-guest grand hall, party hall, 300-seat dining area and 10 guest rooms.",
       "url": "https://www.jkpalace.in/",
       "logo": "https://www.jkpalace.in/assets/img/icon-512.png",
-      "image": ["https://www.jkpalace.in/assets/img/jk-palace-exterior.jpg", "https://www.jkpalace.in/assets/img/og-image.jpg"],
+      "image": ["https://www.jkpalace.in/assets/img/jk-palace-night.jpg", "https://www.jkpalace.in/assets/img/jk-palace-exterior.jpg", "https://www.jkpalace.in/assets/img/og-image.jpg"],
       "telephone": "+91-94430-84097",
       "email": "jkpalacedpi@gmail.com",
       "address": {
@@ -276,10 +276,85 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 .fab .wa{background:#25d366;color:#fff}
 .fab .call{background:var(--gold);color:var(--ink)}
 
+/* gallery */
+.gallery{background:#fff}
+.gal{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.g-item{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--ink);height:460px;box-shadow:0 26px 50px -34px rgba(35,31,30,.55)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.g-item:hover img{transform:scale(1.06)}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(25,22,21,.75));pointer-events:none}
+.g-cap{position:absolute;left:24px;bottom:20px;z-index:1;color:#fff;font:600 20px/1.2 var(--serif);letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.g-cap::after{content:"";width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3a730' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/16px no-repeat;backdrop-filter:blur(4px);opacity:0;transform:translateX(-8px);transition:.3s}
+.g-item:hover .g-cap::after{opacity:1;transform:none}
+/* lightbox */
+.lb{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;background:rgba(15,13,12,.94);border:0;border-radius:0}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;place-items:center}
+.lb figure{margin:0;max-width:min(1200px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:82vh;border-radius:12px;margin:auto;box-shadow:0 30px 80px -20px #000}
+.lb figcaption{color:#e9e1d8;margin-top:14px;font-size:15px}
+.lb .x{position:fixed;top:18px;right:18px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:34px;line-height:1;cursor:pointer;transition:background .2s}
+.lb-nav:hover{background:var(--gold);color:var(--ink)}
+.lb-prev{left:18px}.lb-next{right:18px}
+@media (max-width:900px){.gal{grid-template-columns:1fr}.g-item{height:auto;aspect-ratio:4/3}.lb-nav{top:auto;bottom:22px;transform:none}}
+
+/* ===== animations ===== */
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes kb{from{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.5}75%{opacity:.3}100%{opacity:0;transform:translate(40px,-780px) rotate(35deg)}}
+@keyframes frame{from{opacity:0;transform:translate(18px,-18px)}}
+@keyframes orn{from{opacity:0;transform:scaleX(.2)}}
+@keyframes ping{to{transform:scale(1.8);opacity:0}}
+@keyframes glow{to{background-position:100% 0}}
+
+/* hero entrance */
+.hero .wrap{position:relative;z-index:1}
+.intro>*{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.intro>:nth-child(2){animation-delay:.12s}
+.intro>:nth-child(3){animation-delay:.24s}
+.intro>:nth-child(4){animation-delay:.34s}
+.intro>:nth-child(5){animation-delay:.44s}
+.hero-img img{animation:kb 16s cubic-bezier(.2,.6,.2,1) both}
+.hero-img::before{animation:frame 1.2s .3s cubic-bezier(.2,.7,.2,1) backwards}
+.badge{animation:up .8s .6s cubic-bezier(.2,.7,.2,1) backwards,float 5s 1.6s ease-in-out infinite}
+.hero h1 span{background:linear-gradient(100deg,var(--gold-d) 0 38%,#f5d27c 50%,var(--gold-d) 62% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out 1.2s infinite}
+
+/* floating hearts */
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petals i{position:absolute;bottom:-30px;left:var(--x);font-style:normal;line-height:1;font-size:var(--s);color:var(--gold);opacity:0;animation:rise var(--d) linear var(--w) infinite}
+
+/* staggered groups */
+.rv.stg{opacity:1;transform:none}
+.stg:not(.in)>*{opacity:0}
+.stg.in>*{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+.rv.in .orn{animation:orn .9s .2s ease backwards}
+
+/* hover details */
+.ico{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .ico,.info li:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.grid-a svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.grid-a li:hover svg{transform:scale(1.2) rotate(-10deg)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+.band{background:linear-gradient(110deg,var(--gold) 0%,#f0c35f 50%,var(--gold) 100%);background-size:200% 100%;animation:glow 6s ease-in-out infinite alternate}
+
+/* whatsapp pulse */
+.fab .wa{position:relative}
+.fab .wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:ping 2.2s ease-out infinite}
+
+/* header shrinks on scroll (desktop) */
+.hdr{transition:box-shadow .3s}
+.hdr.sc{box-shadow:0 12px 30px -20px rgba(35,31,30,.45)}
+@media (min-width:901px){.hdr .wrap{transition:height .3s}.hdr.sc .wrap{height:62px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.stg>*{opacity:1!important;transform:none!important}.petals{display:none}.hero h1 span{color:var(--gold-d)}}
 
 /* responsive */
 @media (max-width:1024px){.cards,.grid-a{grid-template-columns:repeat(2,1fr)}}
@@ -360,6 +435,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
       <a href="#about">About</a>
       <a href="#spaces">Halls &amp; Rooms</a>
       <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-gold" href="tel:+919443084097"><svg><use href="#i-phone"/></svg>Book Now</a>
@@ -369,8 +445,9 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="petals" aria-hidden="true"><i style="--x:4%;--s:14px;--d:13s;--w:0s">&#9829;</i><i style="--x:14%;--s:10px;--d:17s;--w:3s">&#9829;</i><i style="--x:27%;--s:18px;--d:15s;--w:7s">&#9829;</i><i style="--x:41%;--s:11px;--d:19s;--w:1.5s">&#9829;</i><i style="--x:52%;--s:15px;--d:14s;--w:9s">&#9829;</i><i style="--x:63%;--s:12px;--d:18s;--w:4.5s">&#9829;</i><i style="--x:76%;--s:20px;--d:16s;--w:11s">&#9829;</i><i style="--x:88%;--s:11px;--d:13s;--w:6s">&#9829;</i><i style="--x:95%;--s:16px;--d:20s;--w:2s">&#9829;</i></div>
     <div class="wrap">
-      <div>
+      <div class="intro">
         <p class="eyebrow">Kalyana Mandapam · Dharmapuri</p>
         <h1>A Perfect Place for <span>Perfect Beginnings</span></h1>
         <p class="lead">JK Palace is a grand, air-conditioned wedding venue in Annasagaram, Dharmapuri, where elegant moments meet luxurious surroundings. It is ready for your muhurtham, reception and every celebration in between.</p>
@@ -384,7 +461,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <figure>
           <img src="assets/img/jk-palace-exterior.jpg" srcset="assets/img/jk-palace-exterior-640.jpg 640w, assets/img/jk-palace-exterior.jpg 1130w" sizes="(max-width: 900px) 92vw, 560px" width="1130" height="624" alt="Exterior of JK Palace kalyana mandapam in Dharmapuri with landscaped lawn" fetchpriority="high">
         </figure>
-        <div class="badge"><b>500</b><span>guest<br>grand hall</span></div>
+        <div class="badge"><b data-count="500">500</b><span>guest<br>grand hall</span></div>
       </div>
     </div>
   </section>
@@ -392,10 +469,10 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
   <div class="facts">
     <div class="wrap">
       <ul>
-        <li><b>500</b><span>Guests in the AC grand hall</span></li>
-        <li><b>300</b><span>Seated dining capacity</span></li>
-        <li><b>10</b><span>Guest rooms on site</span></li>
-        <li><b>2</b><span>Air-conditioned halls</span></li>
+        <li><b data-count="500">500</b><span>Guests in the AC grand hall</span></li>
+        <li><b data-count="300">300</b><span>Seated dining capacity</span></li>
+        <li><b data-count="10">10</b><span>Guest rooms on site</span></li>
+        <li><b data-count="2">2</b><span>Air-conditioned halls</span></li>
       </ul>
     </div>
   </div>
@@ -428,26 +505,26 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <svg class="orn"><use href="#i-orn"/></svg>
         <p>Two air-conditioned halls, a spacious dining area and comfortable rooms, all under one roof.</p>
       </div>
-      <div class="cards">
-        <article class="card rv">
+      <div class="cards rv stg">
+        <article class="card">
           <div class="ico"><svg><use href="#i-hall"/></svg></div>
           <h3>AC Grand Hall</h3>
           <p>A grand hall with traditional décor for wedding ceremonies, muhurthams and large gatherings.</p>
           <span class="cap">Up to 500 guests</span>
         </article>
-        <article class="card rv">
+        <article class="card">
           <div class="ico"><svg><use href="#i-party"/></svg></div>
           <h3>AC Party Hall</h3>
           <p>An intimate air-conditioned hall for receptions, sangeet, engagements and family functions.</p>
           <span class="cap">Receptions &amp; parties</span>
         </article>
-        <article class="card rv">
+        <article class="card">
           <div class="ico"><svg><use href="#i-dine"/></svg></div>
           <h3>Dining Hall</h3>
           <p>A spacious dining area with traditional South Indian seating, served by our catering team.</p>
           <span class="cap">Up to 300 guests</span>
         </article>
-        <article class="card rv">
+        <article class="card">
           <div class="ico"><svg><use href="#i-bed"/></svg></div>
           <h3>Guest Rooms</h3>
           <p>Ten rooms with traditional décor and modern amenities for the wedding party and out-of-town family.</p>
@@ -465,7 +542,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <svg class="orn"><use href="#i-orn"/></svg>
         <p>Services and facilities included so your celebration runs smoothly from arrival to farewell.</p>
       </div>
-      <ul class="grid-a rv">
+      <ul class="grid-a rv stg">
         <li><svg><use href="#i-snow"/></svg>Air-Conditioned Halls</li>
         <li><svg><use href="#i-car"/></svg>Ample Parking</li>
         <li><svg><use href="#i-key"/></svg>Valet Parking</li>
@@ -482,6 +559,34 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
     </div>
   </section>
 
+  <section class="sec gallery" id="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">Gallery</p>
+        <h2>JK Palace, day &amp; night</h2>
+        <svg class="orn"><use href="#i-orn"/></svg>
+        <p>A landmark venue in Annasagaram that glows for every celebration.</p>
+      </div>
+      <div class="gal rv stg">
+        <a class="g-item g-big" href="assets/img/jk-palace-night.jpg" data-lb data-cap="JK Palace lit up for a wedding celebration">
+          <img src="assets/img/jk-palace-night-700.jpg" srcset="assets/img/jk-palace-night-700.jpg 700w, assets/img/jk-palace-night.jpg 1400w" sizes="(max-width: 900px) 92vw, 680px" width="1400" height="1050" loading="lazy" decoding="async" alt="JK Palace kalyana mandapam in Dharmapuri illuminated with festive lights at night">
+          <span class="g-cap">Lit up for celebrations</span>
+        </a>
+        <a class="g-item" href="assets/img/jk-palace-exterior.jpg" data-lb data-cap="JK Palace exterior with landscaped lawn">
+          <img src="assets/img/jk-palace-exterior-640.jpg" srcset="assets/img/jk-palace-exterior-640.jpg 640w, assets/img/jk-palace-exterior.jpg 1130w" sizes="(max-width: 900px) 92vw, 480px" width="1130" height="624" loading="lazy" decoding="async" alt="JK Palace wedding hall exterior by day with garden and parking">
+          <span class="g-cap">By day</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lb" class="lb" aria-label="Photo viewer">
+    <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
   <section class="sec" id="events">
     <div class="wrap">
       <div class="sec-head rv">
@@ -489,7 +594,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
         <h2>Celebrations we host</h2>
         <svg class="orn"><use href="#i-orn"/></svg>
       </div>
-      <ul class="events rv">
+      <ul class="events rv stg">
         <li>Weddings &amp; Muhurtham</li>
         <li>Wedding Receptions</li>
         <li>Engagements</li>
@@ -536,9 +641,9 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
       </div>
 
       <div class="cgrid">
-        <ul class="info rv">
+        <ul class="info rv stg">
           <li><div class="ico"><svg><use href="#i-pin"/></svg></div><h3>Location</h3><address><a href="https://maps.app.goo.gl/gJFJREu6vXESXKsu8" target="_blank" rel="noopener">Green Garden Rd, A. Gollahalli,<br>Annasagaram, Dharmapuri,<br>Tamil Nadu 636704</a></address></li>
-          <li><div class="ico"><svg><use href="#i-phone"/></svg></div><h3>Call / WhatsApp</h3><p><a href="tel:+919443084097">+91 94430 84097</a><br><a href="tel:+919443495525">+91 94434 95525</a><br><a href="https://wa.me/919994090424" target="_blank" rel="noopener">WhatsApp: 99940 90424</a></p></li>
+          <li><div class="ico"><svg><use href="#i-phone"/></svg></div><h3>Call / WhatsApp</h3><p><a href="tel:+919443084097">+91 94430 84097</a><br><a href="tel:+919443495525">+91 94434 95525</a><br><a href="https://wa.me/919443084097" target="_blank" rel="noopener">WhatsApp: 94430 84097</a></p></li>
           <li><div class="ico"><svg><use href="#i-mail"/></svg></div><h3>Email</h3><p><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></p></li>
           <li><div class="ico"><svg><use href="#i-clock"/></svg></div><h3>Open</h3><p>Monday – Sunday<br>9:00 AM – 8:00 PM</p></li>
         </ul>
@@ -591,18 +696,18 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
     </div>
     <div>
       <h4>Explore</h4>
-      <ul><li><a href="#about">About</a></li><li><a href="#spaces">Halls &amp; Rooms</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="#about">About</a></li><li><a href="#spaces">Halls &amp; Rooms</a></li><li><a href="#amenities">Amenities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
     </div>
     <div>
       <h4>Contact</h4>
-      <ul><li><a href="tel:+919443084097">+91 94430 84097</a></li><li><a href="tel:+919443495525">+91 94434 95525</a></li><li><a href="https://wa.me/919994090424" target="_blank" rel="noopener">WhatsApp: +91 99940 90424</a></li><li><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></li><li>Green Garden Rd, Annasagaram, Dharmapuri 636704</li></ul>
+      <ul><li><a href="tel:+919443084097">+91 94430 84097</a></li><li><a href="tel:+919443495525">+91 94434 95525</a></li><li><a href="https://wa.me/919443084097" target="_blank" rel="noopener">WhatsApp: +91 94430 84097</a></li><li><a href="mailto:jkpalacedpi@gmail.com">jkpalacedpi@gmail.com</a></li><li>Green Garden Rd, Annasagaram, Dharmapuri 636704</li></ul>
     </div>
     <div class="copy"><span>© <span id="yr">2026</span> JK Palace, Dharmapuri. All rights reserved.</span><span>Open daily · 9 AM – 8 PM</span></div>
   </div>
 </footer>
 
 <div class="fab">
-  <a class="wa" href="https://wa.me/919994090424?text=Hi%20JK%20Palace%2C%20I%27d%20like%20to%20check%20availability." aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a>
+  <a class="wa" href="https://wa.me/919443084097?text=Hi%20JK%20Palace%2C%20I%27d%20like%20to%20check%20availability." aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg></a>
   <a class="call" href="tel:+919443084097" aria-label="Call JK Palace"><svg><use href="#i-phone"/></svg></a>
 </div>
 
@@ -616,6 +721,20 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
 
   // In-page links: smooth scroll without adding #section to the address bar
   var clean=location.pathname.replace(/index\.html$/,'')+location.search;
+  // Gallery lightbox
+  var lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('figcaption'),
+      shots=[].slice.call(document.querySelectorAll('[data-lb]')),cur=0;
+  function show(i){cur=(i+shots.length)%shots.length;var s=shots[cur],im=s.querySelector('img');
+    lbImg.src=s.getAttribute('href');lbImg.alt=im.alt;lbCap.textContent=s.dataset.cap||'';}
+  shots.forEach(function(s,i){s.addEventListener('click',function(e){if(!lb.showModal)return;e.preventDefault();show(i);lb.showModal()})});
+  lb.querySelector('.lb-prev').onclick=function(){show(cur-1)};
+  lb.querySelector('.lb-next').onclick=function(){show(cur+1)};
+  if(shots.length<2)lb.querySelectorAll('.lb-nav').forEach(function(b){b.hidden=true});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE'||e.target.closest('[data-close]'))lb.close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
   // Enquiry popup
   var dlg=document.getElementById('enq-dlg');
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
@@ -638,11 +757,31 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
     if(el)setTimeout(function(){el.scrollIntoView()},0);
   }
 
+  // stagger index for grouped items
+  document.querySelectorAll('.stg').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i)})});
+
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
+
+  // count-up numbers
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var end=+el.dataset.count,t0=null,dur=1600;
+    if(still||end<5){el.textContent=end;return}
+    (function step(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());
+  }
+  var nums=document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}})},{threshold:.6});
+    nums.forEach(function(n){cio.observe(n)});
+  }
+
+  // header shadow / shrink on scroll
+  var hdr=document.querySelector('.hdr'),ticking=false;
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){hdr.classList.toggle('sc',scrollY>40);ticking=false})}},{passive:true});
 
   document.getElementById('enquiry').addEventListener('submit',function(e){
     e.preventDefault();
@@ -656,7 +795,7 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
       (f.date.value?'%0ADate: '+encodeURIComponent(f.date.value):'')+
       (f.guests.value?'%0AGuests: '+encodeURIComponent(f.guests.value):'')+
       (f.message.value.trim()?'%0AMessage: '+encodeURIComponent(f.message.value.trim()):'');
-    window.open('https://wa.me/919994090424?text='+t,'_blank','noopener');
+    window.open('https://wa.me/919443084097?text='+t,'_blank','noopener');
     dlg.close();
   });
 })();
