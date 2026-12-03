@@ -583,6 +583,22 @@ form .btn{width:100%;justify-content:center;margin-top:22px;padding:1em}
   document.getElementById('yr').textContent=new Date().getFullYear();
   var d=document.getElementById('f-date');d.min=new Date().toISOString().slice(0,10);
 
+  // In-page links: smooth scroll without adding #section to the address bar
+  var clean=location.pathname.replace(/index\.html$/,'')+location.search;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1),t=id==='top'?document.body:document.getElementById(id);
+    if(!t)return;
+    e.preventDefault();
+    id==='top'?window.scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'});
+    history.replaceState(null,'',clean);
+  });
+  if(location.hash||/index\.html$/.test(location.pathname)){
+    var h=location.hash.slice(1),el=h&&document.getElementById(h);
+    history.replaceState(null,'',clean);
+    if(el)setTimeout(function(){el.scrollIntoView()},0);
+  }
+
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
