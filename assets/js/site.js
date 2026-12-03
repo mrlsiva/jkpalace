@@ -136,6 +136,20 @@
     nums.forEach(function (n) { cio.observe(n); });
   }
 
+  // Highlight the nav link of the section in view
+  var spy = $$('.nav a[href^="#"]').map(function (a) { return { a: a, s: document.getElementById(a.getAttribute('href').slice(1)) }; })
+    .filter(function (x) { return x.s; });
+  if (hasIO && spy.length) {
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        spy.forEach(function (x) { x.a.classList.toggle('is-active', x.s === e.target); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    // observe every section, so ones without a nav link (hero, gallery, events) clear the highlight
+    $$('main section').forEach(function (s) { sio.observe(s); });
+  }
+
   // Header shadow / shrink on scroll
   var hdr = $('.hdr'), ticking = false;
   if (hdr) window.addEventListener('scroll', function () {

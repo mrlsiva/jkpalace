@@ -5,7 +5,8 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-exterior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-panorama.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-day.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-night.jpg</image:loc></image:image>
   </url>
   <url>
@@ -14,6 +15,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-night.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-exterior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-day.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-opening-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.jkpalace.in/assets/img/jk-palace-opening-2.jpg</image:loc></image:image>
   </url>
 </urlset>
